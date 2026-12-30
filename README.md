@@ -21,6 +21,7 @@ Repositório com trabalhos computacionais, projetos de disciplinas, códigos cie
 | [`metodos-numericos-edo-edp/`](./metodos-numericos-edo-edp) | **Métodos Numéricos para EDO e EDP (MNED)** | RK4 para sistema de reator, Deflexão de Vigas (MDF), Difusão de Calor 1D (implícito), Advecção 1D (estabilidade CFL) e Método dos Volumes Finitos (MVF). |
 | [`topicos-especiais-ml/`](./topicos-especiais-ml) | **Tópicos Especiais em Matemática e Computação** | Ciência de Dados e Machine Learning (Maternal Health Risk, Heart Disease, Heart Failure): EDA, PCA, DBSCAN, SVM, Naive Bayes, SMOTE, Evolução Diferencial (DE) e PSO. |
 | [`engenharia-de-software/galviro/`](./engenharia-de-software/galviro) | **Projeto de Engenharia de Software (PES)** | **GALVIRO** — aplicação web full-stack de e-commerce com API REST em Python/Flask, autenticação JWT + bcrypt, SQLite e painel administrativo. |
+| [`sistemas-de-bancos-de-dados/`](./sistemas-de-bancos-de-dados) | **Sistemas de Bancos de Dados** | Atividades semanais (Modelos OO e em Redes, Modelo Conceitual, DER Peter Chen, Modelo Lógico DBML e Modelo Físico SQLite da agência **CCAR**). |
 | [`iniciacao-cientifica-enmc2023/`](./iniciacao-cientifica-enmc2023) | **Iniciação Científica (FAPERJ)** | Artigo publicado no XXVI ENMC / XIV ECTM (2023): *Características Estruturais do Grafeno Dopado com Nitrogênio*. |
 
 ---
@@ -44,6 +45,11 @@ Faculdade/
 │   └── 03-otimizacao-hiperparametros-pso-de/
 ├── engenharia-de-software/
 │   └── galviro/
+├── sistemas-de-bancos-de-dados/
+│   ├── semana-01/
+│   ├── semana-02/
+│   ├── semana-03/
+│   └── semana-04/
 └── iniciacao-cientifica-enmc2023/
     └── enmc2023_grafeno_dopado_nitrogenio.pdf
 ```

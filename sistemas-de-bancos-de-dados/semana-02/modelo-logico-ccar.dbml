@@ -1,0 +1,88 @@
+// Modelo Lógico Relacional — CCAR (Agência de Carros de Luxo)
+// Compatível com https://dbdiagram.io
+
+Table Cliente {
+  cpf char(11) [pk]
+  nome varchar(100) [not null]
+  data_nascimento date [not null]
+  email varchar(100) [unique]
+}
+
+Table Telefone_Cliente {
+  id integer [pk, increment]
+  numero varchar(15) [not null]
+  cpf_cliente char(11) [not null, ref: > Cliente.cpf]
+
+  Indexes {
+    (cpf_cliente, numero) [unique]
+  }
+}
+
+Table Cargo {
+  id integer [pk, increment]
+  nome varchar(30) [not null, unique]
+}
+
+Table Funcionario {
+  cpf char(11) [pk]
+  nome varchar(100) [not null]
+  data_nascimento date [not null]
+  email varchar(100) [unique]
+  data_admissao date [not null]
+  salario decimal(10,2) [not null]
+  id_cargo integer [not null, ref: > Cargo.id]
+  cpf_chefe char(11) [null, ref: > Funcionario.cpf, note: 'NULL para o diretor/chefe máximo']
+}
+
+Table Telefone_Funcionario {
+  id integer [pk, increment]
+  numero varchar(15) [not null]
+  cpf_funcionario char(11) [not null, ref: > Funcionario.cpf]
+
+  Indexes {
+    (cpf_funcionario, numero) [unique]
+  }
+}
+
+Table Vendedor {
+  cpf char(11) [pk, ref: - Funcionario.cpf, note: 'Especialização 1:1 de Funcionario']
+  percentual_comissao decimal(5,2) [not null, default: 2.00]
+}
+
+Table Status_Carro {
+  id integer [pk, increment]
+  nome varchar(30) [not null, unique]
+}
+
+Table Carro {
+  chassi char(17) [pk]
+  marca varchar(50) [not null]
+  modelo varchar(100) [not null]
+  ano integer [not null]
+  km integer [not null, default: 0]
+  cor varchar(30)
+  qtd_de_donos integer [not null, default: 0]
+  preco decimal(12,2) [not null]
+  id_status integer [not null, ref: > Status_Carro.id]
+  // Atributos auxiliares da vitrine web (opcionais no cadastro interno)
+  categoria varchar(30) [not null]
+  imagem varchar(200)
+  texto_alternativo varchar(200)
+  slug varchar(100) [unique]
+}
+
+Table Forma_Pagamento {
+  id integer [pk, increment]
+  nome varchar(30) [not null, unique]
+}
+
+Table Venda {
+  id integer [pk, increment]
+  data date [not null]
+  valor decimal(12,2) [not null]
+  percentual_comissao decimal(5,2) [not null, note: 'Snapshot do percentual vigente na data da venda']
+  id_forma_pagamento integer [not null, ref: > Forma_Pagamento.id]
+  cpf_cliente char(11) [not null, ref: > Cliente.cpf]
+  cpf_vendedor char(11) [not null, ref: > Vendedor.cpf]
+  chassi_carro char(17) [not null, unique, ref: - Carro.chassi, note: 'Cada chassi vendido no máximo 1 vez']
+}
