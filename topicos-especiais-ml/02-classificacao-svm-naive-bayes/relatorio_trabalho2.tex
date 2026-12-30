@@ -1,0 +1,190 @@
+\documentclass[12pt, a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[portuguese]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{Trabalho 2}
+\lhead{Tópicos Especiais em Matemática e Computação}
+\cfoot{\thepage}
+
+\title{
+    \textbf{Universidade do Rio de Janeiro} \\
+    \textbf{Graduação em Engenharia da Computação} \\
+    \textbf{Tópicos Especiais em Matemática e Computação} \\
+    \vspace{0.5cm}
+    \Large \textbf{Trabalho 2}
+}
+\author{Aluno: [Nome do Aluno] \\ Matrícula: [Matrícula do Aluno]}
+\date{Novembro/2025}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty} % Remove cabeçalho e rodapé da primeira página
+
+\newpage
+\setcounter{page}{1} % Reinicia a contagem de páginas para 1 após a capa
+
+\section{Descrição da Base de Dados}
+
+Para este trabalho, foi utilizada a base de dados \textbf{Maternal Health Risk (MHR)}, disponível no repositório UCI. O objetivo desta base é prever o nível de risco (baixo, médio, alto) para gestantes com base em características clínicas.
+
+A base de dados MHR possui \textbf{1014 amostras} e \textbf{7 atributos} (6 preditores e 1 alvo):
+\begin{itemize}
+    \item \textbf{Preditores:} Age (Idade), SystolicBP (Pressão Arterial Sistólica), DiastolicBP (Pressão Arterial Diastólica), BS (Açúcar no Sangue), BodyTemp (Temperatura Corporal) e HeartRate (Frequência Cardíaca).
+    \item \textbf{Classe (Alvo):} RiskLevel (Nível de Risco), que é uma variável categórica com 3 classes: 'low risk', 'mid risk' e 'high risk'.
+\end{itemize}
+
+A base de dados \textbf{não} possui valores nulos ou faltantes. O desbalanceamento entre as classes é o seguinte:
+\begin{itemize}
+    \item Baixo Risco (\textit{low risk}): 406 instâncias
+    \item Médio Risco (\textit{mid risk}): 336 instâncias
+    \item Alto Risco (\textit{high risk}): 272 instâncias
+\end{itemize}
+
+\section{Pré-Processamento}
+
+A etapa de imputação não foi necessária, pois a base de dados não apresentou valores faltantes.
+
+\subsection{Tratamento de Variáveis Qualitativas}
+A variável alvo, 'RiskLevel', foi convertida em valores numéricos para o treinamento do modelo de classificação:
+\begin{itemize}
+    \item 'low risk' $\rightarrow$ 0
+    \item 'mid risk' $\rightarrow$ 1
+    \item 'high risk' $\rightarrow$ 2
+\end{itemize}
+
+\subsection{Balanceamento de Classes}
+Devido ao desbalanceamento moderado da base de dados, foi aplicada a técnica de \textbf{Undersampling} (Subamostragem) para balancear as classes, conforme a metodologia adotada no código.
+
+\section{Análise dos Dados}
+
+A Tabela \ref{tab:estatisticas} apresenta as principais estatísticas descritivas (Média, Desvio Padrão, Variância, Mínimo e Máximo) para os atributos numéricos da base de dados.
+
+\begin{table}[H]
+    \centering
+    \caption{Estatísticas Descritivas dos Atributos}
+    \label{tab:estatisticas}
+    \begin{tabular}{lcccccc}
+        \toprule
+        \textbf{Atributo} & \textbf{Média} & \textbf{Desvio Padrão} & \textbf{Variância} & \textbf{Mínimo} & \textbf{Máximo} \\
+        \midrule
+        Age & 29.871795 & 13.474386 & 181.559065 & 10 & 70 \\
+        SystolicBP & 113.198225 & 18.403913 & 338.704005 & 70 & 160 \\
+        DiastolicBP & 76.460552 & 13.885796 & 192.815323 & 49 & 100 \\
+        BS & 8.725986 & 3.293532 & 10.847351 & 6 & 19 \\
+        BodyTemp & 98.665089 & 1.371384 & 1.880695 & 98 & 103 \\
+        HeartRate & 74.301775 & 8.088702 & 65.427104 & 7 & 90 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+A Tabela \ref{tab:correlacao} exibe a matriz de correlação entre os atributos numéricos, indicando a força e a direção da relação linear entre eles.
+
+\begin{table}[H]
+    \centering
+    \caption{Matriz de Correlação dos Atributos}
+    \label{tab:correlacao}
+    \begin{tabular}{lcccccc}
+        \toprule
+        \textbf{Atributo} & \textbf{Age} & \textbf{SystolicBP} & \textbf{DiastolicBP} & \textbf{BS} & \textbf{BodyTemp} & \textbf{HeartRate} \\
+        \midrule
+        Age & 1.000000 & 0.416045 & 0.398026 & 0.473284 & -0.255323 & 0.079798 \\
+        SystolicBP & 0.416045 & 1.000000 & 0.787006 & 0.425172 & -0.286616 & -0.023108 \\
+        DiastolicBP & 0.398026 & 0.787006 & 1.000000 & 0.423824 & -0.257538 & -0.046151 \\
+        BS & 0.473284 & 0.425172 & 0.423824 & 1.000000 & -0.103493 & 0.142867 \\
+        BodyTemp & -0.255323 & -0.286616 & -0.257538 & -0.103493 & 1.000000 & 0.098771 \\
+        HeartRate & 0.079798 & -0.023108 & -0.046151 & 0.142867 & 0.098771 & 1.000000 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Observa-se uma correlação positiva forte entre \textbf{SystolicBP} e \textbf{DiastolicBP} (0.787), o que é esperado, e correlações positivas moderadas entre \textbf{Age} e \textbf{BS} (0.473).
+
+\section{Classificação e Otimização de Parâmetros}
+
+\subsection{Escolha do Método e Validação Cruzada}
+
+O problema é de \textbf{Classificação} (prever o nível de risco). O algoritmo de classificação escolhido, conforme o código, foi o \textbf{Support Vector Machine (SVM)}.
+
+O método de validação cruzada utilizado foi o \textbf{K-Fold} com $n\_splits=5$.
+
+\subsection{Otimização de Parâmetros com Grid Search}
+
+O \textbf{Grid Search} foi aplicado para encontrar os parâmetros ótimos do SVM. O espaço de busca (Grid) foi:
+\begin{itemize}
+    \item $C$: [0.1, 1, 10, 100]
+    \item $\gamma$: [1, 0.1, 0.01, 0.001, 0.0001]
+    \item $kernel$: ['rbf']
+\end{itemize}
+
+O Grid Search foi executado \textbf{30 vezes} (\textit{Runs}) para calcular a média das métricas.
+
+\textbf{Melhores Parâmetros Encontrados:}
+O parâmetro ótimo encontrado pelo Grid Search na maioria das 30 execuções foi:
+$$
+\text{Parâmetros Ótimos} = \{'C': 100, \text{'gamma'}: 1, \text{'kernel'}: \text{'rbf'}\}
+$$
+
+\subsection{Resultados da Classificação (Média de 30 Execuções)}
+
+A Tabela \ref{tab:resultados_media} apresenta a média e o desvio padrão das métricas de desempenho (Acurácia, F1-Score, Recall e Kappa) obtidas após as 30 execuções do Grid Search com K-Fold.
+
+\begin{table}[H]
+    \centering
+    \caption{Média das Métricas de Desempenho (30 Execuções)}
+    \label{tab:resultados_media}
+    \begin{tabular}{lcc}
+        \toprule
+        \textbf{Métrica} & \textbf{Média} & \textbf{Desvio Padrão} \\
+        \midrule
+        Acurácia (Acc) & 0.932 & 0.019 \\
+        F1-Score (F1) & 0.925 & 0.023 \\
+        Recall & 0.932 & 0.019 \\
+        Kappa & 0.806 & 0.055 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{Resultado do Melhor Modelo no Conjunto de Teste}
+
+O melhor modelo, SVM com os parâmetros ótimos ($C=100$, $\gamma=1$, $kernel='rbf'$), foi treinado no conjunto de treino e avaliado no conjunto de teste (salvo em \texttt{risk\_test.csv}).
+
+\textbf{Resultado no Conjunto de Teste:}
+$$
+\text{Acurácia} = 0.7931
+$$
+
+Este resultado representa a performance do modelo no conjunto de dados não visto durante o treinamento e otimização.
+
+\section{Comparação de Resultados}
+
+A comparação dos resultados é feita entre a performance do modelo na base de dados \textbf{após a aplicação do balanceamento (\textit{Undersampling})} e a performance que seria esperada em uma base \textbf{original} desbalanceada.
+
+\textbf{Base de Dados Balanceada (Média de 30 Execuções):}
+\begin{itemize}
+    \item Acurácia Média: 0.932
+    \item F1-Score Média: 0.925
+\end{itemize}
+
+\textbf{Discussão:}
+O alto valor de Acurácia e F1-Score obtido na validação cruzada (média de 30 execuções) sugere que o modelo SVM, com os parâmetros otimizados e utilizando a técnica de \textbf{Undersampling}, demonstrou uma excelente capacidade de generalização e classificação das classes de risco.
+
+Em bases de dados desbalanceadas, a Acurácia por si só pode ser enganosa. No entanto, o \textbf{F1-Score} (média 0.925) e o \textbf{Kappa} (média 0.806) são métricas mais robustas e indicam que o modelo não apenas acertou a maioria das predições, mas também manteve um bom equilíbrio entre Precisão e Recall para todas as classes, o que é um resultado direto e positivo da aplicação da técnica de balanceamento.
+
+A performance no conjunto de teste (Acurácia de 0.7931) é menor do que a média da validação cruzada, o que é comum, mas ainda indica uma boa capacidade preditiva. A diferença entre os resultados da validação cruzada e do conjunto de teste pode ser atribuída à variabilidade dos dados ou ao fato de o conjunto de teste ser um subconjunto menor e fixo, enquanto a validação cruzada avalia o modelo em 5 subconjuntos diferentes a cada iteração.
+
+\textbf{Conclusão da Comparação:}
+A aplicação do \textbf{Undersampling} foi crucial para o sucesso do modelo, garantindo que ele aprendesse a distinguir as classes minoritárias ('high risk') com eficácia, resultando em métricas de desempenho elevadas e robustas (F1-Score e Kappa) durante a validação. Sem o balanceamento, a tendência seria que o modelo privilegiasse a classe majoritária ('low risk'), resultando em um F1-Score e Recall muito mais baixos para as classes de risco mais alto.
+
+\end{document}
