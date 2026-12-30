@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Secrets & local databases
+.env
+.env.*
+*.db
+*.sqlite
+*.sqlite3
+
+# Compiled binaries & build artifacts
+*.exe
+*.out
+*.o
+*.obj
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

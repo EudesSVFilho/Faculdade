@@ -1,0 +1,25 @@
+# Dependências Node
+node_modules/
+
+# Banco de dados SQLite (gerado automaticamente)
+*.db
+*.db-shm
+*.db-wal
+
+# Variáveis de ambiente (nunca subir para o Git!)
+.env
+
+# Uploads de imagens
+backend/uploads/
+
+# Python
+__pycache__/
+*.pyc
+
+# Logs
+*.log
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini

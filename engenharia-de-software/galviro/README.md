@@ -1,4 +1,4 @@
-=# 👖 GALVIRO — Sistema de Vendas
+# 👖 GALVIRO — Sistema de Vendas
 
 > Rosa · Guimarães · Vieira · Alves — Engenharia de Software 2026
 
