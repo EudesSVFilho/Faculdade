@@ -1,0 +1,80 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[portuguese]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+
+\title{Trabalho 3 - Métodos Numéricos para Equações Diferenciais}
+\author{Baseado no Documento \texttt{mned2025\_trab3.pdf}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Introdução}
+
+Este trabalho tem como objetivo principal a \textbf{resolução numérica do problema de difusão de calor} em uma barra unidimensional. O fenômeno é regido por uma equação diferencial parcial (EDP) parabólica, que descreve a variação de temperatura ao longo do tempo (fenômeno transiente). Para obter a distribuição de temperatura na barra, será aplicado o \textbf{Método de Diferenças Finitas} em uma formulação \textbf{totalmente implícita}.
+
+\section{Formulação Numérica}
+
+\subsection{Equação Governante e Condições}
+
+A distribuição de temperatura $T(x,t)$ em uma barra de comprimento $L$ é descrita pela seguinte Equação Diferencial Parcial (EDP):
+\begin{equation}
+\frac{\partial T}{\partial t} = \alpha \frac{\partial^2 T}{\partial x^2}
+\end{equation}
+onde $\alpha$ é o coeficiente de difusão térmica do material.
+
+Para a resolução, são necessárias uma condição inicial e duas condições de contorno:
+
+\begin{enumerate}
+    \item \textbf{Condição Inicial:} A temperatura em toda a barra no instante $t = 0$ é dada por $T(x,0) = T_0(x)$. Para simplificação, esta temperatura inicial será considerada constante: $T(x,0) = T_{\text{inicial}}$.
+    \item \textbf{Condição de Contorno em $x = 0$ (Dirichlet):} A temperatura é mantida em um valor constante:
+    \begin{equation}
+    T(0,t) = T_A
+    \end{equation}
+    \item \textbf{Condição de Contorno em $x = L$ (Neumann):} A taxa de variação da temperatura em relação ao espaço (fluxo de calor) é prescrita:
+    \begin{equation}
+    \frac{\partial T}{\partial x}(L,t) = q_L
+    \end{equation}
+\end{enumerate}
+
+\subsection{Discretização e Esquema Implícito}
+
+Para a resolução numérica, a barra é discretizada em $n$ nós no espaço, com espaçamento $\Delta x = L/(n - 1)$, e o tempo é discretizado em passos de tamanho $\Delta t$.
+
+O esquema de diferenças finitas totalmente implícito utiliza as seguintes aproximações:
+\begin{itemize}
+    \item \textbf{Aproximação Temporal (Derivada de Primeira Ordem):}
+    \begin{equation}
+    \frac{\partial T}{\partial t} \approx \frac{T_i^{k+1} - T_i^k}{\Delta t}
+    \end{equation}
+    \item \textbf{Aproximação Espacial (Derivada de Segunda Ordem):}
+    \begin{equation}
+    \frac{\partial^2 T}{\partial x^2} \approx \frac{T_{i-1}^{k+1} - 2T_i^{k+1} + T_{i+1}^{k+1}}{(\Delta x)^2}
+    \end{equation}
+\end{itemize}
+
+Substituindo estas aproximações na EDP e reorganizando para agrupar os termos desconhecidos no passo de tempo $k+1$ no lado esquerdo, obtemos a equação de diferenças finitas para cada nó interno ($i = 1, 2, \dots, n-2$):
+\begin{equation}
+\left( -\alpha \frac{\Delta t}{(\Delta x)^2} \right) T_{i-1}^{k+1} + \left( 1 + 2\alpha \frac{\Delta t}{(\Delta x)^2} \right) T_i^{k+1} - \left( \alpha \frac{\Delta t}{(\Delta x)^2} \right) T_{i+1}^{k+1} = T_i^k
+\end{equation}
+
+Este conjunto de equações, junto com as condições de contorno, forma um sistema de equações lineares na forma matricial $\mathbf{A}\mathbf{T}^{k+1} = \mathbf{b}^k$, que deve ser resolvido em cada passo de tempo para encontrar o vetor de temperaturas $\mathbf{T}^{k+1}$.
+
+\section{Metodologia}
+
+A metodologia de resolução envolve a aplicação do Método de Diferenças Finitas e a implementação computacional do esquema totalmente implícito. O procedimento a ser seguido é:
+
+\begin{enumerate}
+    \item \textbf{Definição de Parâmetros:} Definir os parâmetros físicos e numéricos do problema, como o comprimento da barra ($L$), o coeficiente de difusão térmica ($\alpha$), o número de nós ($n$), o tamanho do passo de tempo ($\Delta t$), e as condições de contorno ($T_A$ e $q_L$).
+    \item \textbf{Perfil Inicial:} Definir o perfil de temperatura inicial $T(x,0)$.
+    \item \textbf{Construção do Sistema Linear:} Construir a matriz de coeficientes $\mathbf{A}$ e o vetor do lado direito $\mathbf{b}$ do sistema de equações para cada passo de tempo.
+    \item \textbf{Aplicação das Condições de Contorno:} Aplicar as condições de contorno de Dirichlet em $x = 0$ e de Neumann em $x = L$ para fechar o sistema de equações.
+    \item \textbf{Laço de Tempo e Solução:} Implementar um laço de tempo para resolver o sistema linear em cada passo e atualizar o vetor de temperatura $\mathbf{T}$.
+    \item \textbf{Análise de Resultados:} Apresentar gráficos da solução, mostrando a evolução da distribuição de temperatura em diferentes instantes de tempo. Realizar estudos de convergência de malha espacial ($\Delta x$) e de passo de tempo ($\Delta t$).
+\end{enumerate}
+
+\end{document}
