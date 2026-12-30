@@ -1,20 +1,8 @@
--- ============================================================================
--- Banco de dados da CCAR (SQLite) — Modelo Físico Melhorado (Semana 04)
--- Melhorias sobre C-Car/main/schema.sql:
---   1. Restrições CHECK de domínio (CPF 11 chars, chassi 17 chars, salário > 0,
---      preço > 0, km >= 0, qtd_de_donos >= 0, ano válido, comissão 0..100%,
---      impedir auto-chefia cpf_chefe <> cpf).
---   2. UNIQUE composto nos telefones para impedir número repetido por pessoa.
---   3. Políticas ON DELETE explícitas (CASCADE nos telefones; RESTRICT nas vendas
---      e tabelas de domínio para proteger integridade histórica).
---   4. Atributos puramente de vitrine web (imagem, texto_alternativo, slug)
---      flexibilizados para permitir cadastro de carro antes de subir fotos.
---   5. Índices explícitos nas FKs e colunas de consulta frequente.
--- ============================================================================
+-- Banco de dados da CCAR (SQLite)
 
 PRAGMA foreign_keys = ON;
 
--- ================= PESSOAS =================
+-- Pessoas
 
 CREATE TABLE Cliente (
     cpf             CHAR(11)     NOT NULL PRIMARY KEY CHECK (length(cpf) = 11),
@@ -63,7 +51,7 @@ CREATE TABLE Vendedor (
     FOREIGN KEY (cpf) REFERENCES Funcionario(cpf) ON DELETE CASCADE ON UPDATE CASCADE
 );
 
--- ================= ESTOQUE =================
+-- Estoque
 
 CREATE TABLE Status_Carro (
     id   INTEGER     PRIMARY KEY AUTOINCREMENT,
@@ -80,7 +68,6 @@ CREATE TABLE Carro (
     qtd_de_donos      INTEGER       NOT NULL DEFAULT 0 CHECK (qtd_de_donos >= 0),
     preco             DECIMAL(12,2) NOT NULL CHECK (preco > 0),
     id_status         INTEGER       NOT NULL,
-    -- Campos auxiliares da vitrine web
     categoria         VARCHAR(30)   NOT NULL,
     imagem            VARCHAR(200),
     texto_alternativo VARCHAR(200),
@@ -88,7 +75,7 @@ CREATE TABLE Carro (
     FOREIGN KEY (id_status) REFERENCES Status_Carro(id) ON DELETE RESTRICT
 );
 
--- ================= VENDAS =================
+-- Vendas
 
 CREATE TABLE Forma_Pagamento (
     id   INTEGER     PRIMARY KEY AUTOINCREMENT,
@@ -103,19 +90,19 @@ CREATE TABLE Venda (
     id_forma_pagamento  INTEGER       NOT NULL,
     cpf_cliente         CHAR(11)      NOT NULL,
     cpf_vendedor        CHAR(11)      NOT NULL,
-    chassi_carro        CHAR(17)      NOT NULL UNIQUE, -- cada chassi é vendido uma vez pela agência
+    chassi_carro        CHAR(17)      NOT NULL UNIQUE,
     FOREIGN KEY (id_forma_pagamento) REFERENCES Forma_Pagamento(id) ON DELETE RESTRICT,
     FOREIGN KEY (cpf_cliente)        REFERENCES Cliente(cpf)        ON DELETE RESTRICT,
     FOREIGN KEY (cpf_vendedor)       REFERENCES Vendedor(cpf)       ON DELETE RESTRICT,
     FOREIGN KEY (chassi_carro)       REFERENCES Carro(chassi)       ON DELETE RESTRICT
 );
 
--- ================= ÍNDICES =================
+-- Indices
 
-CREATE INDEX idx_funcionario_cargo    ON Funcionario(id_cargo);
-CREATE INDEX idx_funcionario_chefe    ON Funcionario(cpf_chefe);
-CREATE INDEX idx_carro_status         ON Carro(id_status);
-CREATE INDEX idx_carro_marca_cat      ON Carro(marca, categoria);
-CREATE INDEX idx_venda_data           ON Venda(data);
-CREATE INDEX idx_venda_cliente        ON Venda(cpf_cliente);
-CREATE INDEX idx_venda_vendedor       ON Venda(cpf_vendedor);
+CREATE INDEX idx_funcionario_cargo ON Funcionario(id_cargo);
+CREATE INDEX idx_funcionario_chefe ON Funcionario(cpf_chefe);
+CREATE INDEX idx_carro_status      ON Carro(id_status);
+CREATE INDEX idx_carro_marca_cat   ON Carro(marca, categoria);
+CREATE INDEX idx_venda_data        ON Venda(data);
+CREATE INDEX idx_venda_cliente     ON Venda(cpf_cliente);
+CREATE INDEX idx_venda_vendedor    ON Venda(cpf_vendedor);

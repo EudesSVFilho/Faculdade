@@ -28,8 +28,8 @@
   <rect width="1560" height="980" class="bg"/>
 
   <!-- Cabeçalho -->
-  <text x="36" y="42" class="title">Diagrama Entidade-Relacionamento (DER Conceitual) — CCAR</text>
-  <text x="36" y="64" class="subtitle">Notação Peter Chen / brModelo • Sem chaves estrangeiras (FK) nem tipos SQL • Atributos multivalorados em elipse dupla • Especialização parcial (Vendedor ⊂ Funcionário)</text>
+  <text x="36" y="42" class="title">Diagrama Entidade-Relacionamento (DER) - CCAR</text>
+  <text x="36" y="64" class="subtitle">Notação Peter Chen / brModelo | Atributos multivalorados em elipse dupla | Especialização de Vendedor a partir de Funcionario</text>
 
   <!-- ==================== LINHAS DE ATRIBUTOS ==================== -->
   <!-- Cliente (230, 260) -->
@@ -322,7 +322,7 @@
 
   <!-- ==================== LEGENDA ==================== -->
   <rect x="770" y="795" width="365" height="150" class="legend-box"/>
-  <text x="790" y="820" class="legend-title">Legenda — Notação Peter Chen (DER)</text>
+  <text x="790" y="820" class="legend-title">Legenda (Peter Chen / brModelo)</text>
 
   <rect x="790" y="836" width="44" height="22" class="entity"/>
   <text x="845" y="847" class="legend-text">Entidade</text>

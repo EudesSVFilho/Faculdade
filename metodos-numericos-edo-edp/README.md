@@ -1,13 +1,11 @@
-# Métodos Numéricos para Equações Diferenciais (MNED / MNEDO)
+# Métodos Numéricos para Equações Diferenciais (MNED)
 
-Implementações numéricas, estudos de convergência, relatórios técnicos e apresentações desenvolvidos em Python, Jupyter e LaTeX.
+Códigos em Python/Jupyter, arquivos LaTeX, relatórios e apresentações dos trabalhos da disciplina.
 
-## Projetos
-
-| Pasta | Tema | Métodos / Destaques |
+| Pasta | Assunto | Conteúdo |
 | :--- | :--- | :--- |
-| [`01-runge-kutta-4-reator/`](./01-runge-kutta-4-reator) | Dinâmica de reator químico | Sistema de EDOs resolvido com Runge–Kutta de 4ª ordem (RK4). |
-| [`02-deflexao-vigas-mdf/`](./02-deflexao-vigas-mdf) | Deflexão em vigas sob flexão | Método de Diferenças Finitas (MDF), estudo de refinamento de malha (`deflexoes_por_N.csv`), relatório técnico e apresentação. |
-| [`03-difusao-calor-1d-implicito/`](./03-difusao-calor-1d-implicito) | Equação do calor 1D transiente | Formulação totalmente implícita por Diferenças Finitas (inversão direta de matriz) e texto-base em LaTeX. |
-| [`04-adveccao-1d/`](./04-adveccao-1d) | Equação de advecção 1D | Estudo numérico de transporte convectivo, condição de estabilidade CFL, resultados em CSV e relatório técnico. |
-| [`05-volumes-finitos-adveccao-difusao/`](./05-volumes-finitos-adveccao-difusao) | Advecção–difusão 1D (MVF) | Solver explícito pelo Método dos Volumes Finitos (`fvm_solver.py`) com fluxo advectivo *upwind*, difusão centrada e suíte de testes de refinamento, sensibilidade paramétrica e estabilidade (`run_testes.py`). |
+| [`01-runge-kutta-4-reator/`](./01-runge-kutta-4-reator) | Reator químico (EDO) | Sistema de EDOs resolvido com Runge-Kutta de 4ª ordem (RK4). |
+| [`02-deflexao-vigas-mdf/`](./02-deflexao-vigas-mdf) | Deflexão em vigas | Método de Diferenças Finitas (MDF), testes de malha (`deflexoes_por_N.csv`), relatório e slides. |
+| [`03-difusao-calor-1d-implicito/`](./03-difusao-calor-1d-implicito) | Difusão de calor 1D | Formulação implícita por Diferenças Finitas e arquivo LaTeX do relatório. |
+| [`04-adveccao-1d/`](./04-adveccao-1d) | Advecção 1D | Simulação de transporte convectivo, condição CFL, resultados em CSV e relatório. |
+| [`05-volumes-finitos-adveccao-difusao/`](./05-volumes-finitos-adveccao-difusao) | Advecção-difusão 1D (MVF) | Solver pelo Método dos Volumes Finitos (`fvm_solver.py`) com upwind, difusão centrada e testes em `run_testes.py`. |

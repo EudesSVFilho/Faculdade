@@ -1,5 +1,4 @@
-// Modelo Lógico Relacional — CCAR (Agência de Carros de Luxo)
-// Compatível com https://dbdiagram.io
+// Modelo logico relacional da CCAR (dbdiagram.io)
 
 Table Cliente {
   cpf char(11) [pk]
@@ -31,7 +30,7 @@ Table Funcionario {
   data_admissao date [not null]
   salario decimal(10,2) [not null]
   id_cargo integer [not null, ref: > Cargo.id]
-  cpf_chefe char(11) [null, ref: > Funcionario.cpf, note: 'NULL para o diretor/chefe máximo']
+  cpf_chefe char(11) [null, ref: > Funcionario.cpf, note: 'NULL para quem esta no topo da hierarquia']
 }
 
 Table Telefone_Funcionario {
@@ -45,7 +44,7 @@ Table Telefone_Funcionario {
 }
 
 Table Vendedor {
-  cpf char(11) [pk, ref: - Funcionario.cpf, note: 'Especialização 1:1 de Funcionario']
+  cpf char(11) [pk, ref: - Funcionario.cpf, note: 'Especializacao 1:1 de Funcionario']
   percentual_comissao decimal(5,2) [not null, default: 2.00]
 }
 
@@ -64,7 +63,6 @@ Table Carro {
   qtd_de_donos integer [not null, default: 0]
   preco decimal(12,2) [not null]
   id_status integer [not null, ref: > Status_Carro.id]
-  // Atributos auxiliares da vitrine web (opcionais no cadastro interno)
   categoria varchar(30) [not null]
   imagem varchar(200)
   texto_alternativo varchar(200)
@@ -80,9 +78,9 @@ Table Venda {
   id integer [pk, increment]
   data date [not null]
   valor decimal(12,2) [not null]
-  percentual_comissao decimal(5,2) [not null, note: 'Snapshot do percentual vigente na data da venda']
+  percentual_comissao decimal(5,2) [not null, note: 'Percentual praticado na data da venda']
   id_forma_pagamento integer [not null, ref: > Forma_Pagamento.id]
   cpf_cliente char(11) [not null, ref: > Cliente.cpf]
   cpf_vendedor char(11) [not null, ref: > Vendedor.cpf]
-  chassi_carro char(17) [not null, unique, ref: - Carro.chassi, note: 'Cada chassi vendido no máximo 1 vez']
+  chassi_carro char(17) [not null, unique, ref: - Carro.chassi, note: 'Cada carro vendido no maximo uma vez']
 }

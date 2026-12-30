@@ -1,20 +1,15 @@
-# Semana 04 — Modelo Lógico e Físico (CCAR)
+# Semana 04: Modelo Lógico e Físico (CCAR)
 
-Atividade: consolidação do **Modelo Lógico** e implementação do **Modelo Físico (DDL + DML)** em **SQLite** para a agência de carros de luxo **CCAR**.
+Implementação física em SQLite a partir do modelo lógico da CCAR.
 
 ## Arquivos
 
-- [`modelo-relacional-ccar.png`](./modelo-relacional-ccar.png) — diagrama lógico relacional de referência (10 tabelas em 3FN).
-- [`schema.sql`](./schema.sql) — DDL completo em SQLite com:
-  - `PRAGMA foreign_keys = ON`;
-  - Restrições de domínio `CHECK` (`length(cpf) = 11`, `length(chassi) = 17`, `salario > 0`, `preco > 0`, `km >= 0`, `qtd_de_donos >= 0`, `percentual_comissao` entre 0 e 100, bloqueio de auto-chefia `cpf_chefe <> cpf`);
-  - `UNIQUE` composto em `Telefone_Cliente` e `Telefone_Funcionario`;
-  - Políticas `ON DELETE` explícitas (`CASCADE`, `RESTRICT`, `SET NULL`);
-  - 7 índices (`CREATE INDEX`) nas chaves estrangeiras e colunas de consulta frequente.
-- [`seed.sql`](./seed.sql) — carga inicial com tabelas de domínio (`Cargo`, `Status_Carro`, `Forma_Pagamento`), hierarquia de funcionários, vendedores, clientes, os 5 modelos da vitrine CCAR e 1 venda de exemplo.
-- [`queries_validacao.sql`](./queries_validacao.sql) — consultas de validação (vitrine disponível, auto-join de hierarquia chefe/subordinado e relatório de vendas com comissão calculada).
+- [`modelo-relacional-ccar.png`](./modelo-relacional-ccar.png): diagrama lógico relacional (10 tabelas).
+- [`schema.sql`](./schema.sql): criação das tabelas com chaves primárias, estrangeiras, restrições `CHECK`, `UNIQUE` nos telefones, políticas `ON DELETE` e índices.
+- [`seed.sql`](./seed.sql): dados iniciais de cargos, status, formas de pagamento, funcionários, vendedores, clientes, carros e uma venda de exemplo.
+- [`queries_validacao.sql`](./queries_validacao.sql): consultas de teste (estoque disponível, hierarquia de funcionários e relatório de vendas com comissão).
 
-## Como testar localmente (SQLite)
+## Como rodar no SQLite
 
 ```bash
 sqlite3 ccar.db < schema.sql
