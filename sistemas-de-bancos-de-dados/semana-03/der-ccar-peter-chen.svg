@@ -81,35 +81,35 @@
   <line x1="1280" y1="815" x2="1375" y2="895" class="attr-line"/>
 
   <!-- ==================== LINHAS DE RELACIONAMENTOS ==================== -->
-  <!-- Cliente — realiza — Venda -->
+  <!-- Cliente - realiza - Venda -->
   <polyline points="290,260 455,260 455,340" class="line"/>
   <polyline points="455,390 455,465 615,465" class="line"/>
 
-  <!-- Carro — integra — Venda -->
+  <!-- Carro - integra - Venda -->
   <polyline points="290,670 455,670 455,585" class="line"/>
   <polyline points="455,535 455,465 615,465" class="line"/>
 
-  <!-- Carro — possui — Status_Carro -->
+  <!-- Carro - possui - Status_Carro -->
   <polyline points="290,690 380,860 435,860" class="line"/>
   <line x1="485" y1="860" x2="500" y2="860" class="line"/>
 
-  <!-- Forma_Pagamento — utiliza — Venda -->
+  <!-- Forma_Pagamento - utiliza - Venda -->
   <polyline points="680,190 680,235" class="line"/>
   <polyline points="680,285 680,315 510,315 510,445 615,445" class="line"/>
 
-  <!-- Venda — efetua — Vendedor -->
+  <!-- Venda - efetua - Vendedor -->
   <line x1="745" y1="465" x2="825" y2="465" class="line"/>
   <line x1="895" y1="465" x2="965" y2="465" class="line"/>
 
-  <!-- Vendedor — é um (especialização) — Funcionario -->
+  <!-- Vendedor - é um (especialização) - Funcionario -->
   <line x1="1095" y1="465" x2="1132" y2="465" class="line"/>
   <line x1="1182" y1="465" x2="1210" y2="465" class="line"/>
 
-  <!-- Funcionario — ocupa — Cargo -->
+  <!-- Funcionario - ocupa - Cargo -->
   <line x1="1280" y1="490" x2="1280" y2="625" class="line"/>
   <line x1="1280" y1="675" x2="1280" y2="790" class="line"/>
 
-  <!-- Funcionario — supervisiona (auto-relacionamento) -->
+  <!-- Funcionario - supervisiona (auto-relacionamento) -->
   <polyline points="1245,490 1245,620 1135,620 1135,680" class="line"/>
   <polyline points="1135,730 1135,765 1225,765 1225,490" class="line"/>
 
@@ -175,7 +175,7 @@
   <polygon points="1135,675 1192,705 1135,735 1078,705" class="rel"/>
   <text x="1135" y="705" class="rel-text">supervisiona</text>
 
-  <!-- Especialização (Triângulo é-um: Vendedor ⊂ Funcionario) -->
+  <!-- Especialização (Triângulo é-um: Vendedor de Funcionario) -->
   <polygon points="1184,437 1184,493 1130,465" class="spec"/>
   <text x="1165" y="465" class="spec-text">é um</text>
 
