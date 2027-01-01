@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1465 720" width="1465" height="720" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000"/>
+    </marker>
+    <style>
+      .title { font-size: 18px; font-weight: 700; fill: #000; }
+      .sub { font-size: 12px; fill: #333; }
+      .thdr { font-size: 13px; font-weight: 700; fill: #000; text-anchor: middle; dominant-baseline: central; }
+      .tkey { font-size: 10.5px; font-weight: 700; fill: #000; text-anchor: middle; dominant-baseline: central; }
+      .tpk { font-size: 11.5px; font-weight: 700; fill: #000; text-decoration: underline; dominant-baseline: central; }
+      .tcol { font-size: 11.5px; fill: #000; dominant-baseline: central; }
+      .ln { fill: none; stroke: #000; stroke-width: 1.3; }
+      .card { font-size: 11px; fill: #000; }
+    </style>
+  </defs>
+  <rect width="1465" height="720" fill="#ffffff"/>
+  <text x="30" y="34" class="title">Modelo Lógico de Dados (MLD) - CCAR</text>
+  <text x="30" y="54" class="sub">Tabelas relacionais com chaves PK, FK e restrições de unicidade (sem tipos físicos de SGBD)</text>
+
+  <!-- Telefone_Cliente para Cliente -->
+  <line x1="245" y1="158" x2="310" y2="124" class="ln" marker-end="url(#arr)"/>
+  <text x="252" y="170" class="card">(1,1)</text>
+  <text x="280" y="116" class="card">(0,n)</text>
+
+  <!-- Venda para Cliente -->
+  <polyline points="600,418 564,418 564,145 525,145" class="ln" marker-end="url(#arr)"/>
+  <text x="568" y="408" class="card">(1,1)</text>
+  <text x="530" y="137" class="card">(0,n)</text>
+
+  <!-- Venda para Forma_Pagamento -->
+  <line x1="710" y1="280" x2="710" y2="163" class="ln" marker-end="url(#arr)"/>
+  <text x="718" y="272" class="card">(1,1)</text>
+  <text x="718" y="178" class="card">(0,n)</text>
+
+  <!-- Venda para Carro -->
+  <polyline points="600,458 552,458 552,425 515,425" class="ln" marker-end="url(#arr)"/>
+  <text x="560" y="472" class="card">(1,1)</text>
+  <text x="520" y="416" class="card">(0,1)</text>
+
+  <!-- Carro para Status_Carro -->
+  <line x1="280" y1="538" x2="230" y2="515" class="ln" marker-end="url(#arr)"/>
+  <text x="250" y="550" class="card">(1,1)</text>
+  <text x="234" y="505" class="card">(0,n)</text>
+
+  <!-- Venda para Vendedor -->
+  <line x1="840" y1="438" x2="905" y2="380" class="ln" marker-end="url(#arr)"/>
+  <text x="846" y="448" class="card">(1,1)</text>
+  <text x="870" y="376" class="card">(0,n)</text>
+
+  <!-- Vendedor para Funcionario -->
+  <line x1="1125" y1="378" x2="1190" y2="305" class="ln" marker-end="url(#arr)"/>
+  <text x="1128" y="392" class="card">(1,1)</text>
+  <text x="1158" y="302" class="card">(0,1)</text>
+
+  <!-- Telefone_Funcionario para Funcionario -->
+  <line x1="1302" y1="183" x2="1302" y2="265" class="ln" marker-end="url(#arr)"/>
+  <text x="1310" y="200" class="card">(1,1)</text>
+  <text x="1310" y="256" class="card">(0,n)</text>
+
+  <!-- Funcionario para Cargo -->
+  <line x1="1302" y1="463" x2="1302" y2="565" class="ln" marker-end="url(#arr)"/>
+  <text x="1310" y="482" class="card">(1,1)</text>
+  <text x="1310" y="556" class="card">(0,n)</text>
+
+  <!-- Funcionario para Funcionario (cpf_chefe) -->
+  <polyline points="1415,442 1445,442 1445,302 1415,302" class="ln" marker-end="url(#arr)"/>
+  <text x="1420" y="458" class="card">(0,1)</text>
+  <text x="1420" y="294" class="card">(0,n)</text>
+
+    <rect x="30" y="85" width="215" height="98" fill="#fff" stroke="#000" stroke-width="1.3"/>
+  <line x1="30" y1="111" x2="245" y2="111" stroke="#000" stroke-width="1.3"/>
+  <line x1="30" y1="137" x2="245" y2="137" stroke="#000" stroke-width="1.1"/>
+  <line x1="84" y1="111" x2="84" y2="183" stroke="#000" stroke-width="1.0"/>
+  <text x="137.5" y="98.0" class="thdr">Telefone_Cliente</text>
+  <text x="57.0" y="124" class="tkey">PK</text>
+  <text x="92" y="124" class="tpk">id</text>
+  <text x="92" y="150" class="tcol">numero</text>
+  <text x="57.0" y="170" class="tkey">FK</text>
+  <text x="92" y="170" class="tcol">cpf_cliente</text>
+  <rect x="310" y="85" width="215" height="118" fill="#fff" stroke="#000" stroke-width="1.3"/>
+  <line x1="310" y1="111" x2="525" y2="111" stroke="#000" stroke-width="1.3"/>
+  <line x1="310" y1="137" x2="525" y2="137" stroke="#000" stroke-width="1.1"/>
+  <line x1="364" y1="111" x2="364" y2="203" stroke="#000" stroke-width="1.0"/>
+  <text x="417.5" y="98.0" class="thdr">Cliente</text>
+  <text x="337.0" y="124" class="tkey">PK</text>
+  <text x="372" y="124" class="tpk">cpf</text>
+  <text x="372" y="150" class="tcol">nome</text>
+  <text x="372" y="170" class="tcol">data_nascimento</text>
+  <text x="337.0" y="190" class="tkey">U</text>
+  <text x="372" y="190" class="tcol">email</text>
+  <rect x="605" y="85" width="210" height="78" fill="#fff" stroke="#000" stroke-width="1.3"/>
+  <line x1="605" y1="111" x2="815" y2="111" stroke="#000" stroke-width="1.3"/>
+  <line x1="605" y1="137" x2="815" y2="137" stroke="#000" stroke-width="1.1"/>
+  <line x1="659" y1="111" x2="659" y2="163" stroke="#000" stroke-width="1.0"/>
+  <text x="710.0" y="98.0" class="thdr">Forma_Pagamento</text>
+  <text x="632.0" y="124" class="tkey">PK</text>
+  <text x="667" y="124" class="tpk">id</text>
+  <text x="632.0" y="150" class="tkey">U</text>
+  <text x="667" y="150" class="tcol">nome</text>
+  <rect x="1190" y="85" width="225" height="98" fill="#fff" stroke="#000" stroke-width="1.3"/>
+  <line x1="1190" y1="111" x2="1415" y2="111" stroke="#000" stroke-width="1.3"/>
+  <line x1="1190" y1="137" x2="1415" y2="137" stroke="#000" stroke-width="1.1"/>
+  <line x1="1244" y1="111" x2="1244" y2="183" stroke="#000" stroke-width="1.0"/>
+  <text x="1302.5" y="98.0" class="thdr">Telefone_Funcionario</text>
+  <text x="1217.0" y="124" class="tkey">PK</text>
+  <text x="1252" y="124" class="tpk">id</text>
+  <text x="1252" y="150" class="tcol">numero</text>
+  <text x="1217.0" y="170" class="tkey">FK</text>
+  <text x="1252" y="170" class="tcol">cpf_funcionario</text>
+  <rect x="30" y="475" width="200" height="78" fill="#fff" stroke="#000" stroke-width="1.3"/>
+  <line x1="30" y1="501" x2="230" y2="501" stroke="#000" stroke-width="1.3"/>
+  <line x1="30" y1="527" x2="230" y2="527" stroke="#000" stroke-width="1.1"/>
+  <line x1="84" y1="501" x2="84" y2="553" stroke="#000" stroke-width="1.0"/>
+  <text x="130.0" y="488.0" class="thdr">Status_Carro</text>
+  <text x="57.0" y="514" class="tkey">PK</text>
+  <text x="92" y="514" class="tpk">id</text>
+  <text x="57.0" y="540" class="tkey">U</text>
+  <text x="92" y="540" class="tcol">nome</text>
+  <rect x="280" y="360" width="235" height="298" fill="#fff" stroke="#000" stroke-width="1.3"/>
+  <line x1="280" y1="386" x2="515" y2="386" stroke="#000" stroke-width="1.3"/>
+  <line x1="280" y1="412" x2="515" y2="412" stroke="#000" stroke-width="1.1"/>
+  <line x1="334" y1="386" x2="334" y2="658" stroke="#000" stroke-width="1.0"/>
+  <text x="397.5" y="373.0" class="thdr">Carro</text>
+  <text x="307.0" y="399" class="tkey">PK</text>
+  <text x="342" y="399" class="tpk">chassi</text>
+  <text x="342" y="425" class="tcol">marca</text>
+  <text x="342" y="445" class="tcol">modelo</text>
+  <text x="342" y="465" class="tcol">ano</text>
+  <text x="342" y="485" class="tcol">km</text>
+  <text x="342" y="505" class="tcol">cor</text>
+  <text x="342" y="525" class="tcol">qtd_de_donos</text>
+  <text x="342" y="545" class="tcol">preco</text>
+  <text x="307.0" y="565" class="tkey">FK</text>
+  <text x="342" y="565" class="tcol">id_status</text>
+  <text x="342" y="585" class="tcol">categoria</text>
+  <text x="342" y="605" class="tcol">imagem</text>
+  <text x="342" y="625" class="tcol">texto_alternativo</text>
+  <text x="307.0" y="645" class="tkey">U</text>
+  <text x="342" y="645" class="tcol">slug</text>
+  <rect x="600" y="280" width="240" height="198" fill="#fff" stroke="#000" stroke-width="1.3"/>
+  <line x1="600" y1="306" x2="840" y2="306" stroke="#000" stroke-width="1.3"/>
+  <line x1="600" y1="332" x2="840" y2="332" stroke="#000" stroke-width="1.1"/>
+  <line x1="654" y1="306" x2="654" y2="478" stroke="#000" stroke-width="1.0"/>
+  <text x="720.0" y="293.0" class="thdr">Venda</text>
+  <text x="627.0" y="319" class="tkey">PK</text>
+  <text x="662" y="319" class="tpk">id</text>
+  <text x="662" y="345" class="tcol">data</text>
+  <text x="662" y="365" class="tcol">valor</text>
+  <text x="662" y="385" class="tcol">percentual_comissao</text>
+  <text x="627.0" y="405" class="tkey">FK</text>
+  <text x="662" y="405" class="tcol">id_forma_pagamento</text>
+  <text x="627.0" y="425" class="tkey">FK</text>
+  <text x="662" y="425" class="tcol">cpf_cliente</text>
+  <text x="627.0" y="445" class="tkey">FK</text>
+  <text x="662" y="445" class="tcol">cpf_vendedor</text>
+  <text x="627.0" y="465" class="tkey">FK, U</text>
+  <text x="662" y="465" class="tcol">chassi_carro</text>
+  <rect x="905" y="340" width="220" height="78" fill="#fff" stroke="#000" stroke-width="1.3"/>
+  <line x1="905" y1="366" x2="1125" y2="366" stroke="#000" stroke-width="1.3"/>
+  <line x1="905" y1="392" x2="1125" y2="392" stroke="#000" stroke-width="1.1"/>
+  <line x1="959" y1="366" x2="959" y2="418" stroke="#000" stroke-width="1.0"/>
+  <text x="1015.0" y="353.0" class="thdr">Vendedor</text>
+  <text x="932.0" y="379" class="tkey">PK, FK</text>
+  <text x="967" y="379" class="tpk">cpf</text>
+  <text x="967" y="405" class="tcol">percentual_comissao</text>
+  <rect x="1190" y="265" width="225" height="198" fill="#fff" stroke="#000" stroke-width="1.3"/>
+  <line x1="1190" y1="291" x2="1415" y2="291" stroke="#000" stroke-width="1.3"/>
+  <line x1="1190" y1="317" x2="1415" y2="317" stroke="#000" stroke-width="1.1"/>
+  <line x1="1244" y1="291" x2="1244" y2="463" stroke="#000" stroke-width="1.0"/>
+  <text x="1302.5" y="278.0" class="thdr">Funcionario</text>
+  <text x="1217.0" y="304" class="tkey">PK</text>
+  <text x="1252" y="304" class="tpk">cpf</text>
+  <text x="1252" y="330" class="tcol">nome</text>
+  <text x="1252" y="350" class="tcol">data_nascimento</text>
+  <text x="1217.0" y="370" class="tkey">U</text>
+  <text x="1252" y="370" class="tcol">email</text>
+  <text x="1252" y="390" class="tcol">data_admissao</text>
+  <text x="1252" y="410" class="tcol">salario</text>
+  <text x="1217.0" y="430" class="tkey">FK</text>
+  <text x="1252" y="430" class="tcol">id_cargo</text>
+  <text x="1217.0" y="450" class="tkey">FK</text>
+  <text x="1252" y="450" class="tcol">cpf_chefe</text>
+  <rect x="1190" y="565" width="225" height="78" fill="#fff" stroke="#000" stroke-width="1.3"/>
+  <line x1="1190" y1="591" x2="1415" y2="591" stroke="#000" stroke-width="1.3"/>
+  <line x1="1190" y1="617" x2="1415" y2="617" stroke="#000" stroke-width="1.1"/>
+  <line x1="1244" y1="591" x2="1244" y2="643" stroke="#000" stroke-width="1.0"/>
+  <text x="1302.5" y="578.0" class="thdr">Cargo</text>
+  <text x="1217.0" y="604" class="tkey">PK</text>
+  <text x="1252" y="604" class="tpk">id</text>
+  <text x="1217.0" y="630" class="tkey">U</text>
+  <text x="1252" y="630" class="tcol">nome</text>
+</svg>

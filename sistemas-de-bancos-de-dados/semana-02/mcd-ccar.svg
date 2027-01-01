@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 580" width="1160" height="580" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font-size: 18px; font-weight: 700; fill: #000000; }
+      .sub { font-size: 12px; fill: #333333; }
+      .ent { fill: #ffffff; stroke: #000000; stroke-width: 1.6; }
+      .rel { fill: #ffffff; stroke: #000000; stroke-width: 1.5; }
+      .ln { fill: none; stroke: #000000; stroke-width: 1.4; }
+      .txt { font-size: 13px; fill: #000000; text-anchor: middle; dominant-baseline: central; }
+      .rtxt { font-size: 12px; fill: #000000; text-anchor: middle; dominant-baseline: central; }
+      .card { font-size: 12px; font-weight: 700; fill: #000000; }
+      .role { font-size: 11px; font-style: italic; fill: #333333; }
+    </style>
+  </defs>
+  <rect width="1160" height="580" class="bg"/>
+  <text x="30" y="34" class="title">Modelo Conceitual de Dados (MCD) - CCAR</text>
+  <text x="30" y="54" class="sub">Entidades, relacionamentos e cardinalidades (sem atributos nem detalhes de implementação)</text>
+
+  <!-- Linhas -->
+  <polyline points="190,150 325,150 325,215" class="ln"/>
+  <polyline points="325,265 325,295 450,295" class="ln"/>
+
+  <polyline points="190,410 325,410 325,385" class="ln"/>
+  <polyline points="325,335 325,315 450,315" class="ln"/>
+
+  <polyline points="125,435 125,515 345,515" class="ln"/>
+  <line x1="435" y1="515" x2="480" y2="515" class="ln"/>
+
+  <line x1="515" y1="135" x2="515" y2="185" class="ln"/>
+  <line x1="515" y1="235" x2="515" y2="280" class="ln"/>
+
+  <line x1="580" y1="305" x2="635" y2="305" class="ln"/>
+  <line x1="725" y1="305" x2="770" y2="305" class="ln"/>
+
+  <line x1="890" y1="305" x2="920" y2="305" class="ln"/>
+  <line x1="990" y1="305" x2="1010" y2="305" class="ln"/>
+
+  <line x1="1075" y1="330" x2="1075" y2="390" class="ln"/>
+  <line x1="1075" y1="440" x2="1075" y2="490" class="ln"/>
+
+  <!-- Auto-relacionamento Funcionario -->
+  <polyline points="1055,280 1055,165 990,165" class="ln"/>
+  <polyline points="880,165 855,165 855,215 1020,215 1020,280" class="ln"/>
+
+  <!-- Entidades -->
+  <rect x="60"  y="125" width="130" height="50" class="ent"/>
+  <text x="125" y="150" class="txt">Cliente</text>
+
+  <rect x="60"  y="385" width="130" height="50" class="ent"/>
+  <text x="125" y="410" class="txt">Carro</text>
+
+  <rect x="480" y="490" width="140" height="50" class="ent"/>
+  <text x="550" y="515" class="txt">Status_Carro</text>
+
+  <rect x="440" y="85"  width="150" height="50" class="ent"/>
+  <text x="515" y="110" class="txt">Forma_Pagamento</text>
+
+  <rect x="450" y="280" width="130" height="50" class="ent"/>
+  <text x="515" y="305" class="txt">Venda</text>
+
+  <rect x="770" y="280" width="120" height="50" class="ent"/>
+  <text x="830" y="305" class="txt">Vendedor</text>
+
+  <rect x="1010" y="280" width="130" height="50" class="ent"/>
+  <text x="1075" y="305" class="txt">Funcionario</text>
+
+  <rect x="1010" y="490" width="130" height="50" class="ent"/>
+  <text x="1075" y="515" class="txt">Cargo</text>
+
+  <!-- Relacionamentos -->
+  <polygon points="325,215 370,240 325,265 280,240" class="rel"/>
+  <text x="325" y="240" class="rtxt">Realiza</text>
+
+  <polygon points="325,335 370,360 325,385 280,360" class="rel"/>
+  <text x="325" y="360" class="rtxt">Registra</text>
+
+  <polygon points="390,490 435,515 390,540 345,515" class="rel"/>
+  <text x="390" y="515" class="rtxt">Possui</text>
+
+  <polygon points="515,185 560,210 515,235 470,210" class="rel"/>
+  <text x="515" y="210" class="rtxt">Utiliza</text>
+
+  <polygon points="680,280 725,305 680,330 635,305" class="rel"/>
+  <text x="680" y="305" class="rtxt">Efetua</text>
+
+  <polygon points="955,280 990,305 955,330 920,305" class="rel"/>
+  <text x="955" y="305" class="rtxt">É</text>
+
+  <polygon points="1075,390 1120,415 1075,440 1030,415" class="rel"/>
+  <text x="1075" y="415" class="rtxt">Ocupa</text>
+
+  <polygon points="935,140 990,165 935,190 880,165" class="rel"/>
+  <text x="935" y="165" class="rtxt">Supervisiona</text>
+
+  <!-- Cardinalidades 1 / N -->
+  <text x="206" y="143" class="card">1</text>
+  <text x="430" y="288" class="card">N</text>
+
+  <text x="206" y="403" class="card">1</text>
+  <text x="430" y="330" class="card">1</text>
+
+  <text x="136" y="460" class="card">N</text>
+  <text x="460" y="508" class="card">1</text>
+
+  <text x="524" y="156" class="card">1</text>
+  <text x="524" y="268" class="card">N</text>
+
+  <text x="595" y="297" class="card">N</text>
+  <text x="748" y="297" class="card">1</text>
+
+  <text x="898" y="297" class="card">1</text>
+  <text x="996" y="297" class="card">1</text>
+
+  <text x="1084" y="355" class="card">N</text>
+  <text x="1084" y="476" class="card">1</text>
+
+  <text x="1064" y="210" class="card">1</text>
+  <text x="1064" y="190" class="role">chefe</text>
+  <text x="1002" y="233" class="card">N</text>
+  <text x="908" y="233" class="role">subordinado</text>
+</svg>
